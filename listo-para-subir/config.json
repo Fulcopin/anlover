@@ -1,0 +1,78 @@
+{
+  "cloud": "dpczd4ufe",
+  "preset": "anlover_unsigned",
+  "tag": "anlover",
+  "carpeta": "anlover",
+  "modoCarpetas": "fijo",
+  "whatsapp": "593962562478",
+  "marca": "AnLover",
+  "lema": "Esencia y estilo para cada momento",
+  "moneda": "$",
+  "claveAdmin": "cambiala123",
+  "maxLado": 2000,
+  "categorias": [
+    {
+      "id": "collares",
+      "nombre": "Collares",
+      "prefijo": "CO",
+      "alias": [
+        "collar",
+        "cadenas"
+      ],
+      "bajada": "Capas finas, dijes y gargantillas en acero dorado."
+    },
+    {
+      "id": "pulseras",
+      "nombre": "Pulseras y brazaletes",
+      "prefijo": "PU",
+      "alias": [
+        "pulsera",
+        "brazaletes",
+        "brazalete"
+      ],
+      "bajada": "De la pulsera de dijes para diario al brazalete ancho."
+    },
+    {
+      "id": "tobilleras",
+      "nombre": "Tobilleras",
+      "prefijo": "TO",
+      "alias": [
+        "tobillera"
+      ],
+      "bajada": "Cadenas livianas con dijes de mar, corazones y perlas."
+    },
+    {
+      "id": "aretes",
+      "nombre": "Aretes",
+      "prefijo": "AR",
+      "alias": [
+        "arete",
+        "aretes",
+        "zarcillos",
+        "pendientes"
+      ],
+      "bajada": "Argollas, gotas y topos. Ligeros, para todo el día."
+    },
+    {
+      "id": "trebol",
+      "nombre": "Línea trébol",
+      "prefijo": "TR",
+      "alias": [
+        "trebol",
+        "trébol",
+        "treboles"
+      ],
+      "bajada": "El clásico de cuatro hojas en nácar, verde, negro y rojo."
+    },
+    {
+      "id": "mochilas",
+      "nombre": "Mochilas PINK",
+      "prefijo": "MO",
+      "alias": [
+        "mochila",
+        "pink"
+      ],
+      "bajada": "Mochila escolar con bolsillo frontal y compartimento amplio."
+    }
+  ]
+}
