@@ -32,6 +32,12 @@ const MESES = [
 function datosRevista(productos) {
   const cfg = CONFIG.revista || {};
   const hoy = new Date();
+  const usadas = CONFIG.categorias.filter((c) =>
+    productos.some((p) => p.categoria === c.id)
+  ).length;
+  const otros = productos.some(
+    (p) => !CONFIG.categorias.some((c) => c.id === p.categoria)
+  );
   return {
     edicion: String(cfg.edicion || "01").padStart(2, "0"),
     mes: MESES[hoy.getMonth()],
@@ -45,7 +51,7 @@ function datosRevista(productos) {
     whatsapp: CONFIG.whatsapp,
     telefono: telefonoBonito(CONFIG.whatsapp),
     total: productos.length,
-    colecciones: CONFIG.categorias.length,
+    colecciones: usadas + (otros ? 1 : 0),
   };
 }
 
@@ -193,7 +199,7 @@ async function portada(doc, productos, cache, progreso, datos) {
   const portadaCfg = CONFIG.revista?.portada;
   const hero =
     productos.find((p) => p.public_id === portadaCfg) ||
-    productos.find((p) => p.categoria === "tobilleras") ||
+    productos.find((p) => p.categoria === "collares") ||
     productos[0];
 
   await imagen(doc, hero, 0, 0, ANCHO, 188, cache, progreso, 1400, 1240);
@@ -257,12 +263,12 @@ async function indice(doc, plan, productos, cache, progreso, datos) {
   linea(doc, M, 71, ANCHO - M, 71, C.tinta, 0.45);
 
   const cols = 3;
-  const anchoCard = 54;
+  const anchoCard = 52;
   const gap = 6;
   for (let i = 0; i < plan.length; i++) {
     const { cat, items, pagina } = plan[i];
     const x = M + (i % cols) * (anchoCard + gap);
-    const y = 80 + Math.floor(i / cols) * 96;
+    const y = 80 + Math.floor(i / cols) * 84;
     await imagen(doc, items[0], x, y, anchoCard, anchoCard, cache, progreso, 500, 500);
     doc.setFillColor(...C.crema);
     doc.circle(x + 6, y + 6, 4.6, "F");
@@ -272,11 +278,18 @@ async function indice(doc, plan, productos, cache, progreso, datos) {
     doc.text(String(pagina).padStart(2, "0"), x + 6, y + 7.4, { align: "center" });
 
     doc.setFont("helvetica", "normal");
-    doc.setFontSize(10.4);
+    doc.setFontSize(8.8);
     doc.setTextColor(...C.tinta);
-    doc.text(cat.nombre, x, y + 62);
-    parrafo(doc, cat.bajada, x, y + 67, anchoCard, { size: 6.8, lineHeight: 3.3 });
-    kicker(doc, `${items.length} piezas · página ${String(pagina).padStart(2, "0")}`, x, y + 82, C.cafeClaro, 5.5);
+    const nombre = doc.splitTextToSize(cat.nombre, anchoCard);
+    doc.text(nombre, x, y + 56);
+    kicker(
+      doc,
+      `${items.length} ${items.length === 1 ? "pieza" : "piezas"} · pág. ${String(pagina).padStart(2, "0")}`,
+      x,
+      y + 56 + nombre.length * 3.6 + 2.4,
+      C.cafeClaro,
+      5.2
+    );
   }
 
   // banda de pedidos
@@ -338,37 +351,65 @@ async function apertura(doc, cat, items, cache, progreso, opts, numero, datos) {
   parrafo(doc, cat.bajada, M + 24, 42, 128, { size: 8.2, lineHeight: 4 });
   linea(doc, M, 49, ANCHO - M, 49, C.tinta, 0.45);
 
-  if (items.length <= 4) {
-    // colección corta: las 4 piezas en una rejilla
+  if (items.length === 1) {
+    const p = items[0];
+    await imagen(doc, p, M, 58, 118, 148, cache, progreso, 1200, 1500);
+    kicker(doc, "Pieza de la colección", M + 130, 65, C.cafeClaro, 5.8);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(6.4);
+    doc.setTextColor(...C.coral);
+    doc.text(p.codigo || "", M + 130, 75, { charSpace: 0.25 });
+
+    doc.setFont("times", "normal");
+    doc.setFontSize(17);
+    doc.setTextColor(...C.tinta);
+    const nombre = doc.splitTextToSize(p.nombre, 44);
+    doc.text(nombre, M + 130, 84);
+    const yTexto = 84 + nombre.length * 6.4 + 3;
+    const yFin = parrafo(doc, cat.bajada, M + 130, yTexto, 44, { size: 8, lineHeight: 4 });
+    if (opts.incluirPrecios && p.precio) {
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(10);
+      doc.setTextColor(...C.cafe);
+      doc.text(`${CONFIG.moneda}${p.precio}`, M + 130, yFin + 3);
+    }
+  } else if (items.length === 2) {
     const w = 83;
-    const h = 92;
+    const h = 145;
+    for (let i = 0; i < items.length; i++) {
+      const x = M + i * (w + 8);
+      await pintarFicha(doc, items[i], x, 58, w, h, cache, progreso, opts);
+    }
+  } else if (items.length <= 4) {
+    const w = 83;
+    const h = 80;
     for (let i = 0; i < items.length; i++) {
       const x = M + (i % 2) * (w + 8);
-      const y = 58 + Math.floor(i / 2) * 102;
+      const y = 58 + Math.floor(i / 2) * 92;
       await pintarFicha(doc, items[i], x, y, w, h, cache, progreso, opts);
     }
   } else {
     const destacada = items[4];
     const chicas = items.slice(0, 4);
-    await imagen(doc, destacada, M, 58, 174, 118, cache, progreso, 1300, 880);
-    kicker(doc, "Pieza destacada", M, 182, C.cafeClaro, 5.8);
+    await imagen(doc, destacada, M, 58, 174, 108, cache, progreso, 1300, 880);
+    kicker(doc, "Pieza destacada", M, 172, C.cafeClaro, 5.8);
     doc.setFont("helvetica", "normal");
     doc.setFontSize(6.4);
     doc.setTextColor(...C.coral);
-    doc.text(destacada.codigo || "", M, 187, { charSpace: 0.25 });
-    titulo(doc, destacada.nombre, M, 194, { size: 15 });
+    doc.text(destacada.codigo || "", M, 177, { charSpace: 0.25 });
+    titulo(doc, destacada.nombre, M, 184, { size: 15 });
     if (opts.incluirPrecios && destacada.precio) {
       doc.setFont("helvetica", "normal");
       doc.setFontSize(9);
       doc.setTextColor(...C.cafe);
-      doc.text(`${CONFIG.moneda}${destacada.precio}`, M, 202);
+      doc.text(`${CONFIG.moneda}${destacada.precio}`, M, 192);
     }
 
     const w = 40.5;
-    const h = 45;
+    const h = 38;
     for (let i = 0; i < chicas.length; i++) {
       const x = M + i * (w + 4.3);
-      await pintarFicha(doc, chicas[i], x, 210, w, h, cache, progreso, opts);
+      await pintarFicha(doc, chicas[i], x, 202, w, h, cache, progreso, opts);
     }
   }
 
@@ -412,7 +453,7 @@ async function rejillaPagina(doc, cat, items, cache, progreso, opts, numero, dat
 
 /* ---------------- contraportada ---------------- */
 
-async function contraportada(doc, productos, cache, progreso, datos) {
+async function contraportada(doc, productos, cache, progreso, datos, numero) {
   fondo(doc, C.cafe);
   doc.setDrawColor(154, 113, 83);
   doc.setLineWidth(0.3);
@@ -464,10 +505,11 @@ async function contraportada(doc, productos, cache, progreso, datos) {
   // tarjeta QR
   doc.setFillColor(...C.crema);
   doc.roundedRect(126, 126, 66, 92, 2, 2, "F");
-  const { QRCode } = await import("qrcode");
+  const { QRCode, default: QRCodeDefault } = await import("qrcode");
+  const QR = QRCode || QRCodeDefault;
   let qr = null;
   try {
-    qr = await QRCode.toDataURL(`https://wa.me/${datos.whatsapp}`, {
+    qr = await QR.toDataURL(`https://wa.me/${datos.whatsapp}`, {
       margin: 1,
       width: 512,
       color: { dark: "#3B2618", light: "#FEFBF4" },
@@ -492,8 +534,7 @@ async function contraportada(doc, productos, cache, progreso, datos) {
   titulo(doc, "Esencia y estilo", M + 27, 244, { size: 15, color: C.crema });
   titulo(doc, "para cada momento", M + 27, 251, { size: 15, italic: true, color: C.rosa });
 
-  piePagina(doc, 0, true);
-  // el folio real se pone al final, cuando se conoce el total
+  piePagina(doc, numero, true);
 }
 
 /* ---------------- armado completo ---------------- */
@@ -520,6 +561,9 @@ export async function generarRevistaPDF(productos, opciones = {}) {
       items: otros,
     });
   }
+
+  datos.total = lista.length;
+  datos.colecciones = categorias.length;
 
   // reparto de páginas: apertura + rejillas
   let pagina = 3;
@@ -573,20 +617,11 @@ export async function generarRevistaPDF(productos, opciones = {}) {
   }
 
   doc.addPage();
-  await contraportada(doc, lista, cache, progreso, datos);
-
-  // folio de la contraportada
-  doc.setPage(numero + 1);
-  doc.setFillColor(...C.cafe);
-  doc.rect(ANCHO - 32, 284, 24, 12, "F");
-  doc.setFont("times", "italic");
-  doc.setFontSize(10.5);
-  doc.setTextColor(...C.rosa);
-  doc.text(String(numero + 1).padStart(2, "0"), ANCHO - M, 289, { align: "right" });
+  await contraportada(doc, lista, cache, progreso, datos, numero);
 
   onProgreso?.({ porcentaje: 100 });
   const nombre = `AnLover-Revista-${datos.edicion}.pdf`;
-  return { doc, nombre, paginas: numero + 1 };
+  return { doc, nombre, paginas: numero };
 }
 
 export async function descargarRevistaPDF(productos, opciones = {}) {

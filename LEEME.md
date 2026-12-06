@@ -1,9 +1,15 @@
 # AnLover · Catálogo en React
 
+> **Para ver la tienda no abras `index.html` con doble clic.** Usa la carpeta
+> `listo-para-subir` en Netlify, o ejecuta `npm run dev` (en Windows también puedes
+> hacer doble clic en `ABRIR-TIENDA.bat`). Mira la guía rápida en [README.md](README.md).
+
 Catálogo web con panel para subir fotos en lote. Las fotos y sus datos (nombre, precio, categoría)
 viven en Cloudinary, así que no necesitas servidor ni base de datos.
 
 - **Catálogo:** `tusitio.com/`
+- **Catálogo virtual:** `tusitio.com/#/revista`
+- **Catálogo en PDF:** `tusitio.com/#/pdf`
 - **Panel de subida:** `tusitio.com/#/admin`
 
 El panel tiene dos formas de subir:

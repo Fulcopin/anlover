@@ -130,6 +130,16 @@ code {
 }
 .btn-fantasma:hover { border-color: var(--hoja); color: var(--hoja); background: var(--blanco); transform: translateY(-2px); }
 .btn-fantasma .ico { color: var(--hoja); }
+.portada-digital {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin: 16px 0 0; font-size: .79rem; color: var(--suave);
+}
+.portada-digital a {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--hoja); text-decoration: none; border-bottom: 1px solid transparent;
+}
+.portada-digital a:hover { border-bottom-color: var(--hoja); }
+.portada-digital .ico { width: 15px; height: 15px; }
 
 .portada-datos {
   display: flex; flex-wrap: wrap; gap: 10px 22px;
@@ -185,13 +195,15 @@ code {
 .portada-texto > h1,
 .portada-texto > .portada-lema,
 .portada-texto > .portada-acciones,
+.portada-texto > .portada-digital,
 .portada-texto > .portada-datos {
   animation: aparece .8s cubic-bezier(.2, .7, .3, 1) both;
 }
 .portada-texto > h1 { animation-delay: .08s; }
 .portada-texto > .portada-lema { animation-delay: .16s; }
 .portada-texto > .portada-acciones { animation-delay: .24s; }
-.portada-texto > .portada-datos { animation-delay: .32s; }
+.portada-texto > .portada-digital { animation-delay: .29s; }
+.portada-texto > .portada-datos { animation-delay: .34s; }
 @keyframes aparece { from { opacity: 0; transform: translateY(14px); } }
 
 /* ---------------- beneficios ---------------- */
@@ -252,6 +264,16 @@ code {
 }
 
 .barra-herramientas { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.btn-revista {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 38px; padding: 0 12px;
+  border: 1px solid var(--linea); border-radius: 999px;
+  background: var(--blanco); color: var(--hoja);
+  font-size: .78rem; text-decoration: none; white-space: nowrap;
+  transition: background .2s, border-color .2s;
+}
+.btn-revista:hover { background: var(--pulpa); border-color: var(--aguacate); }
+.btn-revista .ico { width: 15px; height: 15px; }
 .buscar {
   display: flex; align-items: center; gap: 7px;
   height: 38px; padding: 0 12px;
@@ -301,6 +323,17 @@ code {
   margin: 0 0 7px; font-size: .79rem; color: var(--suave);
   display: flex; align-items: center; gap: 8px; white-space: nowrap;
 }
+.catalogo-lado { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; }
+.btn-actualizar {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--linea); border-radius: 999px;
+  background: var(--blanco); color: var(--suave);
+  padding: 6px 11px; font-size: .72rem; cursor: pointer;
+  transition: color .2s, border-color .2s, background .2s;
+}
+.btn-actualizar:hover:not(:disabled) { color: var(--hoja); border-color: var(--hoja); background: var(--pulpa); }
+.btn-actualizar:disabled { opacity: .6; cursor: default; }
+.btn-actualizar .ico { width: 13px; height: 13px; }
 .pulso {
   width: 7px; height: 7px; border-radius: 50%;
   background: var(--aguacate); animation: pulso 1.3s ease-in-out infinite;
@@ -315,9 +348,29 @@ code {
 .aviso p { margin: 0 0 16px; color: var(--suave); line-height: 1.7; }
 .aviso p:last-child { margin-bottom: 0; }
 .aviso-red {
-  margin: 18px 0 0; padding: 9px 14px; border-radius: 10px;
-  background: #F8E9E2; color: #8A4A36; font-size: .78rem;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  margin: 18px 0 0; padding: 10px 14px; border-radius: 10px;
+  background: #F8E9E2; color: #8A4A36; font-size: .78rem; line-height: 1.5;
 }
+.aviso-red > span { flex: 1 1 320px; }
+.aviso-red b { color: #6E3526; }
+.aviso-red button {
+  border: 0; background: none; color: #8A4A36; text-decoration: underline;
+  cursor: pointer; font-size: .78rem; padding: 0;
+}
+.aviso-red a { color: #6E3526; font-size: .78rem; }
+.aviso-red.es-respaldo { background: #FBF1E2; color: #7A5730; }
+.aviso-red.es-respaldo b { color: #5F411F; }
+.aviso-red.es-respaldo button, .aviso-red.es-respaldo a { color: #6E4C23; }
+
+.aviso-acciones { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 18px; }
+.aviso-error { text-align: left; max-width: 64ch; }
+.aviso-error h3 { text-align: center; }
+.aviso-error > p { text-align: center; }
+.diagnostico { margin-top: 18px; border-top: 1px solid var(--linea); padding-top: 14px; font-size: .8rem; color: var(--suave); }
+.diagnostico summary { cursor: pointer; color: var(--hoja); }
+.diagnostico p { margin: 8px 0; text-align: left; }
+.diagnostico code { display: block; margin-top: 8px; overflow-wrap: anywhere; }
 
 /* esqueleto de carga */
 .esqueleto { margin-top: 22px; }
@@ -441,6 +494,70 @@ code {
 .pieza-add:hover { background: var(--pulpa); border-color: var(--hoja); color: var(--hoja); }
 .pieza.elegida .pieza-add { background: var(--hoja); border-color: var(--hoja); color: var(--crema); }
 
+/* ---------------- catálogo digital ---------------- */
+.digital { max-width: 1180px; margin: 72px auto 0; padding: 0 20px; }
+.digital-cab {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 24px; margin-bottom: 24px;
+}
+.digital-cab h2 {
+  margin: 10px 0 0; font-family: var(--serif); font-weight: 400;
+  font-size: clamp(1.85rem, 3.6vw, 2.55rem); line-height: 1.06; letter-spacing: -.015em;
+}
+.digital-cab > p {
+  margin: 0 0 4px; max-width: 44ch; color: var(--suave);
+  font-size: .88rem; line-height: 1.65;
+}
+.digital-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.digital-card {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column;
+  padding: 28px; border-radius: 22px;
+  background: var(--blanco); border: 1px solid var(--linea);
+  text-decoration: none; color: var(--tinta);
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.digital-card:hover {
+  transform: translateY(-3px);
+  border-color: #D8CCB9;
+  box-shadow: 0 26px 50px -38px rgba(42, 37, 33, .55);
+}
+.digital-card-pdf { background: var(--hoja-oscuro); border-color: transparent; color: var(--crema); }
+.digital-ico {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: var(--pulpa); color: var(--hoja);
+  display: grid; place-items: center; margin-bottom: 18px;
+}
+.digital-ico .ico { width: 21px; height: 21px; }
+.digital-card-pdf .digital-ico { background: rgba(251, 247, 238, .12); color: var(--aguacate); }
+.digital-kicker {
+  font-size: .65rem; font-weight: 500; letter-spacing: .17em;
+  text-transform: uppercase; color: var(--oro);
+}
+.digital-card-pdf .digital-kicker { color: var(--aguacate); }
+.digital-card h3 {
+  margin: 8px 0 8px; font-family: var(--serif); font-weight: 400;
+  font-size: clamp(1.5rem, 2.6vw, 1.9rem); line-height: 1.1;
+}
+.digital-card p {
+  margin: 0; max-width: 44ch; color: var(--suave);
+  font-size: .85rem; line-height: 1.65;
+}
+.digital-card-pdf p { color: #C9D4C2; }
+.digital-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 22px; color: var(--hoja); font-size: .81rem;
+  transition: gap .22s ease;
+}
+.digital-card-pdf .digital-cta { color: var(--crema); }
+.digital-card:hover .digital-cta { gap: 13px; }
+.digital-card::after {
+  content: "01"; position: absolute; right: 16px; bottom: -20px;
+  font-family: var(--serif); font-style: italic; font-size: 7rem; line-height: 1;
+  color: rgba(63, 90, 56, .08); pointer-events: none;
+}
+.digital-card-pdf::after { content: "02"; color: rgba(251, 247, 238, .09); }
+
 /* ---------------- nuestra esencia ---------------- */
 .esencia {
   max-width: 1180px; margin: 86px auto 0; padding: 0 20px;
@@ -501,11 +618,14 @@ code {
   letter-spacing: .17em; text-transform: uppercase; color: #A9C29C;
 }
 .pie-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
-.pie-col button {
+.pie-col button, .pie-col a {
   padding: 0; border: 0; background: none; color: #F0EBDF;
   font-size: .83rem; text-align: left; cursor: pointer; opacity: .85;
+  text-decoration: none;
 }
-.pie-col button:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
+.pie-col button:hover, .pie-col a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
+.pie-col .pie-digital { margin-top: 7px; padding-top: 8px; border-top: 1px solid rgba(251, 247, 238, .14); }
+.pie-col .pie-digital a { color: var(--aguacate); }
 .pie-col-cta p { margin: 0 0 15px; max-width: 30ch; color: #C9D4C2; font-size: .82rem; line-height: 1.6; }
 .btn-wa {
   display: inline-flex; align-items: center; justify-content: center; gap: 9px;
@@ -846,6 +966,7 @@ code {
   .portada-lema { font-size: .95rem; }
   .portada-acciones { gap: 9px; }
   .btn-principal, .btn-fantasma { padding: 12px 17px; font-size: .82rem; }
+  .portada-digital { margin-top: 13px; font-size: .74rem; gap: 6px; }
   .portada-datos { gap: 9px 14px; font-size: .75rem; }
   .portada-datos li + li { padding-left: 14px; }
   .beneficios { margin-top: -56px; }
@@ -861,6 +982,8 @@ code {
   .chips { order: 3; flex-basis: 100%; }
   .chips button { padding: 7px 11px; font-size: .79rem; }
   .barra-herramientas { gap: 6px; }
+  .btn-revista { width: 36px; padding: 0; justify-content: center; background: var(--pulpa); border-color: var(--aguacate); }
+  .btn-revista span { display: none; }
   .buscar { height: 36px; padding: 0 10px; }
   .buscar input { width: 84px; font-size: .79rem; }
   .btn-pedido { height: 36px; padding: 0 11px; font-size: .76rem; }
@@ -869,6 +992,7 @@ code {
   .hoja { padding: 0 14px 70px; }
   .catalogo-cab { padding-top: 36px; flex-direction: column; align-items: flex-start; gap: 8px; }
   .catalogo-cuenta { margin: 0; }
+  .catalogo-lado { align-items: flex-start; }
   .sec { padding-top: 42px; }
   .sec-cab { gap: 12px; }
   .sec-num { font-size: 1.6rem; }
@@ -888,6 +1012,10 @@ code {
   .esencia { margin-top: 60px; padding: 0 14px; }
   .esencia-visual { border-radius: 22px; }
   .esencia-texto h2 { font-size: 1.9rem; }
+  .digital { margin-top: 52px; padding: 0 14px; }
+  .digital-cab { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .digital-cards { grid-template-columns: 1fr; }
+  .digital-card { padding: 22px; }
   .pie { margin-top: 60px; padding: 0 16px; }
   .pie-in { grid-template-columns: 1fr; gap: 28px; padding: 40px 0 32px; }
   .pie-col-cta { grid-column: auto; }

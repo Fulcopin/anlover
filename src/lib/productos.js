@@ -4,7 +4,7 @@ import { listarProductos } from "./cloudinary.js";
 
 /* Guarda la última lista buena en el navegador: el catálogo aparece al
    instante al volver a entrar y se actualiza solo por detrás. */
-const CLAVE = "anlover:catalogo:v2";
+const CLAVE = "anlover:catalogo:v3";
 const FRESCO = 1000 * 60;        // 1 minuto sin volver a pedir
 const REVALIDAR = 1000 * 60 * 5; // al volver a la pestaña, si pasaron 5 min
 
@@ -32,6 +32,21 @@ function guardarCache(productos) {
   }
 }
 
+/* Último recurso: una copia local del catálogo. Solo se usa si Cloudinary
+   no responde, para que la tienda y la revista no queden en blanco. */
+async function cargarRespaldo() {
+  try {
+    const r = await fetch("./catalogo-respaldo.json", { cache: "no-store" });
+    if (!r.ok) return null;
+    const datos = await r.json();
+    if (!datos || !Array.isArray(datos.productos) || !datos.productos.length) return null;
+    if (datos.cloud !== CONFIG.cloud || datos.tag !== CONFIG.tag) return null;
+    return datos.productos;
+  } catch {
+    return null;
+  }
+}
+
 export function useProductos() {
   const inicial = useRef(leerCache());
   const [productos, setProductos] = useState(() => inicial.current?.productos || []);
@@ -41,6 +56,8 @@ export function useProductos() {
   });
   const [actualizando, setActualizando] = useState(Boolean(inicial.current));
   const [sinRed, setSinRed] = useState(false);
+  const [respaldo, setRespaldo] = useState(false);
+  const [error, setError] = useState(null);
   const ultimo = useRef(inicial.current?.guardado || 0);
   const vivo = useRef(true);
 
@@ -61,12 +78,35 @@ export function useProductos() {
       setProductos(lista);
       setEstado(lista.length ? "listo" : "vacio");
       setSinRed(false);
+      setRespaldo(false);
+      setError(null);
       guardarCache(lista);
-    } catch {
+    } catch (e) {
       if (!vivo.current) return;
-      // si ya había una lista guardada, la seguimos mostrando
+
+      // 1) si ya había una lista guardada en el navegador, la seguimos mostrando
+      if (productos.length) {
+        setSinRed(true);
+        setError(e);
+        return;
+      }
+
+      // 2) si es la primera visita, intentamos la copia local
+      const copia = await cargarRespaldo();
+      if (!vivo.current) return;
+      if (copia?.length) {
+        setProductos(copia);
+        setEstado("listo");
+        setSinRed(true);
+        setRespaldo(true);
+        setError(e);
+        return;
+      }
+
+      // 3) sin lista ni copia: mostramos el error con instrucciones
       setSinRed(true);
-      setEstado((e) => (productos.length ? "listo" : "error"));
+      setError(e);
+      setEstado("error");
     } finally {
       if (vivo.current) setActualizando(false);
     }
@@ -89,5 +129,5 @@ export function useProductos() {
 
   const recargar = useCallback(() => cargar({ forzar: true }), [cargar]);
 
-  return { productos, estado, actualizando, sinRed, recargar };
+  return { productos, estado, actualizando, sinRed, respaldo, error, recargar };
 }

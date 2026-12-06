@@ -68,13 +68,37 @@ const Mano = () => (
   </svg>
 );
 
+const Libro = () => (
+  <svg className="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"
+    strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M4 5.5A2.5 2.5 0 016.5 3H20v18H6.5A2.5 2.5 0 014 18.5v-13z" />
+    <path d="M4 18.5A2.5 2.5 0 016.5 16H20" />
+  </svg>
+);
+
+const PdfIcono = () => (
+  <svg className="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"
+    strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9l-6-6z" />
+    <path d="M14 3v6h6M8 14h8M8 17.5h5" />
+  </svg>
+);
+
+const RecargarIcono = () => (
+  <svg className="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"
+    strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M20 11a8 8 0 10-2.4 6.8" />
+    <path d="M20 4v7h-7" />
+  </svg>
+);
+
 function esNuevo(p) {
   const t = Date.parse(p.creado);
   return Number.isFinite(t) && Date.now() - t < 1000 * 60 * 60 * 24 * 30;
 }
 
 export default function Catalogo() {
-  const { productos, estado, actualizando, sinRed, recargar } = useProductos();
+  const { productos, estado, actualizando, sinRed, respaldo, error, recargar } = useProductos();
   const [filtro, setFiltro] = useState("todo");
   const [busqueda, setBusqueda] = useState("");
   const [visor, setVisor] = useState(null);
@@ -131,6 +155,13 @@ export default function Catalogo() {
   };
 
   const anio = new Date().getFullYear();
+  const urlLista = `https://res.cloudinary.com/${CONFIG.cloud}/image/list/${CONFIG.tag}.json`;
+  const mensajeError =
+    error?.codigo === "restringido"
+      ? "Cloudinary tiene restringida la lista de imágenes. Entra a Cloudinary › Settings › Security y desmarca “Resource list”."
+      : error?.codigo === "red"
+        ? "No pudimos conectar con Cloudinary. Revisa tu conexión, desactiva bloqueadores de anuncios y vuelve a intentar."
+        : error?.message || "No se pudo leer el catálogo desde Cloudinary.";
 
   return (
     <>
@@ -158,6 +189,11 @@ export default function Catalogo() {
               <WhatsApp /> Pedir por WhatsApp
             </a>
           </div>
+          <p className="portada-digital">
+            <a href="#/revista"><Libro /> Hojear el catálogo virtual</a>
+            <span aria-hidden="true">·</span>
+            <a href="#/pdf"><PdfIcono /> Descargar PDF</a>
+          </p>
           <ul className="portada-datos">
             {estado === "listo" ? (
               <li><b>{productos.length}</b> piezas</li>
@@ -226,6 +262,10 @@ export default function Catalogo() {
           </div>
 
           <div className="barra-herramientas">
+            <a className="btn-revista" href="#/revista" aria-label="Abrir el catálogo virtual" title="Catálogo virtual">
+              <Libro />
+              <span>Revista</span>
+            </a>
             <label className="buscar">
               <Buscar />
               <input
@@ -254,14 +294,29 @@ export default function Catalogo() {
             <p className="eyebrow"><span className="eyebrow-linea" aria-hidden="true" />La colección</p>
             <h2>Elige tus favoritas</h2>
           </div>
-          <p className="catalogo-cuenta">
-            {estado === "listo" ? plural(visibles.length, "pieza disponible", "piezas disponibles") : "Piezas seleccionadas para ti"}
-            {actualizando && <span className="pulso" title="Actualizando" aria-label="Actualizando" />}
-          </p>
+          <div className="catalogo-lado">
+            <span className="catalogo-cuenta" aria-live="polite">
+              {estado === "listo" ? plural(visibles.length, "pieza disponible", "piezas disponibles") : "Piezas seleccionadas para ti"}
+              {actualizando && <span className="pulso" title="Actualizando" aria-label="Actualizando" />}
+            </span>
+            <button className="btn-actualizar" onClick={recargar} disabled={actualizando}>
+              <RecargarIcono />
+              {actualizando ? "Actualizando…" : "Actualizar"}
+            </button>
+          </div>
         </div>
 
         {sinRed && productos.length > 0 && (
-          <p className="aviso-red">Sin conexión: estás viendo la última lista guardada.</p>
+          <div className={`aviso-red${respaldo ? " es-respaldo" : ""}`} role="status">
+            <span>
+              <b>{respaldo ? "Copia de respaldo." : "Sin conexión."}</b>{" "}
+              {respaldo
+                ? "No pudimos leer la lista de Cloudinary; estas son las últimas piezas guardadas. Puede que falten las más recientes."
+                : "Estás viendo la última lista guardada mientras vuelve la conexión."}
+            </span>
+            <button onClick={recargar} disabled={actualizando}>Reintentar</button>
+            <a href={urlLista} target="_blank" rel="noopener noreferrer">Ver lista</a>
+          </div>
         )}
 
         {estado === "cargando" && (
@@ -289,19 +344,37 @@ export default function Catalogo() {
         {estado === "vacio" && (
           <div className="aviso">
             <h3>Todavía no hay piezas publicadas</h3>
-            <p>Cuando subas tus fotos desde <a href="#/admin">el panel</a>, aparecerán aquí automáticamente.</p>
-            <a className="btn-linea" href="#/admin">Ir al panel <Flecha /></a>
+            <p>
+              Cuando subas tus fotos desde <a href="#/admin">el panel</a>, aparecerán aquí
+              automáticamente. Cloudinary tarda hasta un minuto en actualizar la lista.
+            </p>
+            <div className="aviso-acciones">
+              <button className="btn-linea" onClick={recargar}>Actualizar ahora <RecargarIcono /></button>
+              <a className="btn-linea" href="#/admin">Ir al panel <Flecha /></a>
+            </div>
           </div>
         )}
 
         {estado === "error" && (
-          <div className="aviso">
+          <div className="aviso aviso-error">
             <h3>No pudimos cargar el catálogo</h3>
-            <p>
-              Revisa que <b>Resource list</b> esté desmarcado en Cloudinary › Settings › Security
-              y que el <code>cloud</code> de <code>config.json</code> esté bien escrito.
-            </p>
-            <button className="btn-linea" onClick={recargar}>Reintentar <Flecha /></button>
+            <p>{mensajeError}</p>
+            <div className="aviso-acciones">
+              <button className="btn-linea" onClick={recargar}>Reintentar <RecargarIcono /></button>
+              <a className="btn-linea" href={urlLista} target="_blank" rel="noopener noreferrer">
+                Abrir lista de Cloudinary <Flecha />
+              </a>
+            </div>
+            <details className="diagnostico">
+              <summary>¿Sigue sin funcionar?</summary>
+              <p>
+                Abre la lista de Cloudinary en otra pestaña. Si ahí sí aparecen tus fotos pero la
+                tienda no las muestra, revisa que el <code>cloud</code> y el <code>tag</code> de
+                <code>config.json</code> sean los mismos. Si la lista da error 401, desmarca
+                <b> Resource list</b> en Cloudinary › Settings › Security.
+              </p>
+              <code>{urlLista}</code>
+            </details>
           </div>
         )}
 
@@ -372,6 +445,41 @@ export default function Catalogo() {
         ))}
       </main>
 
+      <section className="digital" aria-labelledby="digital-titulo">
+        <div className="digital-cab">
+          <div>
+            <p className="eyebrow"><span className="eyebrow-linea" aria-hidden="true" />Catálogo digital</p>
+            <h2 id="digital-titulo">Llévate el catálogo contigo</h2>
+          </div>
+          <p>
+            Hojea la revista en pantalla o descarga el PDF con todas las piezas, códigos y precios.
+            Se arma solo con lo que ya está publicado.
+          </p>
+        </div>
+        <div className="digital-cards">
+          <a className="digital-card" href="#/revista">
+            <span className="digital-ico"><Libro /></span>
+            <span className="digital-kicker">En pantalla</span>
+            <h3>Catálogo virtual</h3>
+            <p>
+              Una revista para hojear página por página: portada, colecciones y todas las piezas
+              con su código y precio.
+            </p>
+            <span className="digital-cta">Abrir la revista <Flecha /></span>
+          </a>
+          <a className="digital-card digital-card-pdf" href="#/pdf">
+            <span className="digital-ico"><PdfIcono /></span>
+            <span className="digital-kicker">Para guardar o imprimir</span>
+            <h3>Catálogo en PDF</h3>
+            <p>
+              Genera un PDF con todas las fotos y productos. Ideal para enviarlo por WhatsApp
+              o llevarlo a una feria.
+            </p>
+            <span className="digital-cta">Preparar mi PDF <Flecha /></span>
+          </a>
+        </div>
+      </section>
+
       <section className="esencia" id="esencia">
         <div className="esencia-visual">
           <span className="esencia-aro" aria-hidden="true" />
@@ -414,6 +522,8 @@ export default function Catalogo() {
                   <button onClick={() => irACategoria(c.id)}>{c.nombre}</button>
                 </li>
               ))}
+              <li className="pie-digital"><a href="#/revista">Catálogo virtual</a></li>
+              <li><a href="#/pdf">Catálogo PDF</a></li>
             </ul>
           </div>
 

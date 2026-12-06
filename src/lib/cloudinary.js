@@ -33,27 +33,35 @@ export async function listarProductos({ sinCache = false } = {}) {
   const t = sinCache ? Date.now() : Math.floor(Date.now() / 60000);
   let r;
   try {
-    r = await fetch(`${base()}/list/${CONFIG.tag}.json?t=${t}`);
+    r = await fetch(`${base()}/list/${CONFIG.tag}.json?t=${t}`, { cache: "no-store" });
   } catch {
-    // respuesta vacía o cortada: pasa cuando la etiqueta todavía no tiene fotos
-    return [];
+    const e = new Error("No se pudo conectar con Cloudinary. Revisa tu conexión, desactiva bloqueadores y vuelve a intentar.");
+    e.codigo = "red";
+    throw e;
   }
   // 401/403 = el permiso "Resource list" sigue restringido en Cloudinary
   if (r.status === 401 || r.status === 403) {
-    const e = new Error("restringido");
+    const e = new Error("Cloudinary tiene restringida la lista de imágenes.");
     e.codigo = "restringido";
     throw e;
   }
   // 404 o 420: la lista aún no se ha creado porque no hay fotos con esa etiqueta
   if (r.status === 404 || r.status === 420) return [];
-  if (!r.ok) throw new Error(`Cloudinary respondió ${r.status}`);
+  if (!r.ok) {
+    const e = new Error(`Cloudinary respondió ${r.status}.`);
+    e.codigo = "servidor";
+    e.status = r.status;
+    throw e;
+  }
 
   let datos;
   try {
     const texto = await r.text();
     datos = texto.trim() ? JSON.parse(texto) : { resources: [] };
   } catch {
-    return [];
+    const e = new Error("Cloudinary devolvió una respuesta que no se pudo leer.");
+    e.codigo = "datos";
+    throw e;
   }
 
   const productos = (datos.resources || []).map((r) => {

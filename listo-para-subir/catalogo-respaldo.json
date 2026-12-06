@@ -1,0 +1,128 @@
+{
+  "cloud": "dpczd4ufe",
+  "tag": "anlover",
+  "generado": "2026-12-06T00:36:35.124Z",
+  "nota": "Copia de respaldo del catálogo. Se usa solo si Cloudinary no responde. Actualízala volviendo a subir fotos o regenerando este archivo.",
+  "productos": [
+    {
+      "public_id": "anlover/y07sifgk9i6sbkxxeg4j",
+      "version": 1790142576,
+      "format": "jpg",
+      "creado": "2026-09-23T05:49:36Z",
+      "nombre": "collar",
+      "precio": "12",
+      "categoria": "collares",
+      "orden": "",
+      "archivo": "StorySave.to_instagram_720p_hd.jpg",
+      "codigo": "CO-01"
+    },
+    {
+      "public_id": "anlover/ltswsc1y6amsnmysu6ht",
+      "version": 1790142578,
+      "format": "jpg",
+      "creado": "2026-09-23T05:49:38Z",
+      "nombre": "pulsera",
+      "precio": "11",
+      "categoria": "collares",
+      "orden": "",
+      "archivo": "StorySave.to_instagram_720p_hd.jpg",
+      "codigo": "CO-02"
+    },
+    {
+      "public_id": "anlover/a9w41q2kn5h4knnxv3ut",
+      "version": 1790142576,
+      "format": "jpg",
+      "creado": "2026-09-23T05:49:36Z",
+      "nombre": "pulsera",
+      "precio": "12",
+      "categoria": "collares",
+      "orden": "",
+      "archivo": "StorySave.to_instagram_720p_hd.jpg",
+      "codigo": "CO-03"
+    },
+    {
+      "public_id": "anlover/ihsiilrygjrvqfnh4obd",
+      "version": 1790142576,
+      "format": "jpg",
+      "creado": "2026-09-23T05:49:36Z",
+      "nombre": "pulsera",
+      "precio": "10",
+      "categoria": "collares",
+      "orden": "",
+      "archivo": "StorySave.to_instagram_720p_hd.jpg",
+      "codigo": "CO-04"
+    },
+    {
+      "public_id": "anlover/cah1daavvwck0zx7uzu4",
+      "version": 1790142576,
+      "format": "jpg",
+      "creado": "2026-09-23T05:49:36Z",
+      "nombre": "pulsera zip",
+      "precio": "10",
+      "categoria": "collares",
+      "orden": "",
+      "archivo": "StorySave.to_instagram_720p_hd.jpg",
+      "codigo": "CO-05"
+    },
+    {
+      "public_id": "anlover/o0zt4h8da7lz0fsfnlux",
+      "version": 1790142578,
+      "format": "jpg",
+      "creado": "2026-09-23T05:49:38Z",
+      "nombre": "colalr",
+      "precio": "12",
+      "categoria": "pulseras",
+      "orden": "",
+      "archivo": "StorySave.to_instagram_720p_hd.jpg",
+      "codigo": "PU-01"
+    },
+    {
+      "public_id": "anlover/azi9kcjvdycyitclh8ns",
+      "version": 1790142578,
+      "format": "jpg",
+      "creado": "2026-09-23T05:49:38Z",
+      "nombre": "tobillera",
+      "precio": "15",
+      "categoria": "tobilleras",
+      "orden": "",
+      "archivo": "StorySave.to_instagram_720p_hd.jpg",
+      "codigo": "TO-01"
+    },
+    {
+      "public_id": "anlover/hwoc0tmseu7lbdaw3wn7",
+      "version": 1790142577,
+      "format": "jpg",
+      "creado": "2026-09-23T05:49:37Z",
+      "nombre": "tobillera",
+      "precio": "25",
+      "categoria": "tobilleras",
+      "orden": "",
+      "archivo": "StorySave.to_instagram_720p_hd.jpg",
+      "codigo": "TO-02"
+    },
+    {
+      "public_id": "anlover/rw9g22tgpw72xn3isitf",
+      "version": 1790142576,
+      "format": "jpg",
+      "creado": "2026-09-23T05:49:36Z",
+      "nombre": "aretes",
+      "precio": "12",
+      "categoria": "aretes",
+      "orden": "",
+      "archivo": "StorySave.to_instagram_720p_hd.jpg",
+      "codigo": "AR-01"
+    },
+    {
+      "public_id": "anlover/oj69i7nldkcugv0par2i",
+      "version": 1790142576,
+      "format": "jpg",
+      "creado": "2026-09-23T05:49:36Z",
+      "nombre": "pink",
+      "precio": "45",
+      "categoria": "mochilas",
+      "orden": "",
+      "archivo": "StorySave.to_instagram_720p_hd.jpg",
+      "codigo": "MO-01"
+    }
+  ]
+}
