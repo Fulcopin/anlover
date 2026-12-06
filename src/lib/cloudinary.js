@@ -6,8 +6,19 @@ export function urlImagen(p, ancho = 600) {
   return `${base()}/upload/f_auto,q_auto,c_fill,g_auto,ar_4:5,w_${ancho}/v${p.version}/${p.public_id}.${p.format}`;
 }
 
+/** Varias medidas para que el navegador baje solo la que necesita. */
+export function srcSetImagen(p, anchos = [280, 420, 600, 840]) {
+  return anchos.map((w) => `${urlImagen(p, w)} ${w}w`).join(", ");
+}
+
 export function urlGrande(p) {
   return `${base()}/upload/f_auto,q_auto,w_1400,c_limit/v${p.version}/${p.public_id}.${p.format}`;
+}
+
+/** Imagen lista para el PDF: JPEG (no WebP/AVIF), recortada a la medida exacta. */
+export function urlPdf(p, ancho = 900, alto = 0, calidad = 72) {
+  const altoParte = alto ? `,h_${alto}` : "";
+  return `${base()}/upload/f_jpg,q_${calidad},c_fill,g_auto,w_${ancho}${altoParte}/v${p.version}/${p.public_id}`;
 }
 
 export function categoriaPorId(id) {

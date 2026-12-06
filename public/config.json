@@ -8,6 +8,14 @@
   "marca": "AnLover",
   "lema": "Esencia y estilo para cada momento",
   "moneda": "$",
+  "revista": {
+    "edicion": "01",
+    "titulo": "Esencia y estilo",
+    "subtitulo": "para cada momento",
+    "descripcion": "Una selección de piezas en acero dorado, nácar y color para acompañarte todos los días. Bienvenida a la revista de AnLover.",
+    "notaPedidos": "Los precios y el stock se confirman por WhatsApp. Escríbenos y te ayudamos a elegir.",
+    "portada": ""
+  },
   "claveAdmin": "cambiala123",
   "maxLado": 2000,
   "categorias": [
@@ -19,7 +27,8 @@
         "collar",
         "cadenas"
       ],
-      "bajada": "Capas finas, dijes y gargantillas en acero dorado."
+      "bajada": "Capas finas, dijes y gargantillas en acero dorado.",
+      "nota": "Combina capas y mezcla dijes. Las piezas están pensadas para usarse juntas."
     },
     {
       "id": "pulseras",
@@ -30,7 +39,8 @@
         "brazaletes",
         "brazalete"
       ],
-      "bajada": "De la pulsera de dijes para diario al brazalete ancho."
+      "bajada": "De la pulsera de dijes para diario al brazalete ancho.",
+      "nota": "Del diario al evento: elige una o apila varias."
     },
     {
       "id": "tobilleras",
@@ -39,7 +49,8 @@
       "alias": [
         "tobillera"
       ],
-      "bajada": "Cadenas livianas con dijes de mar, corazones y perlas."
+      "bajada": "Cadenas livianas con dijes de mar, corazones y perlas.",
+      "nota": "Cadenas livianas para el mar, la playa y el verano."
     },
     {
       "id": "aretes",
@@ -51,7 +62,8 @@
         "zarcillos",
         "pendientes"
       ],
-      "bajada": "Argollas, gotas y topos. Ligeros, para todo el día."
+      "bajada": "Argollas, gotas y topos. Ligeros, para todo el día.",
+      "nota": "Argollas y topos que acompañan todo el día."
     },
     {
       "id": "trebol",
@@ -62,7 +74,8 @@
         "trébol",
         "treboles"
       ],
-      "bajada": "El clásico de cuatro hojas en nácar, verde, negro y rojo."
+      "bajada": "El clásico de cuatro hojas en nácar, verde, negro y rojo.",
+      "nota": "Cuatro hojas para atraer buena suerte."
     },
     {
       "id": "mochilas",
@@ -72,7 +85,8 @@
         "mochila",
         "pink"
       ],
-      "bajada": "Mochila escolar con bolsillo frontal y compartimento amplio."
+      "bajada": "Mochila escolar con bolsillo frontal y compartimento amplio.",
+      "nota": "Para el cole, el viaje y todo lo que viene."
     }
   ]
 }

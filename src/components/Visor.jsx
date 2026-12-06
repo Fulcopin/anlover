@@ -43,6 +43,7 @@ export function Visor({ lista, indice, onCambiar, onCerrar, enPedido, onAlternar
       <button ref={cerrarRef} className="v-btn v-cerrar" onClick={onCerrar} aria-label="Cerrar">✕</button>
       <button className="v-btn v-prev" onClick={() => onCambiar(-1)} aria-label="Anterior">‹</button>
       <button className="v-btn v-next" onClick={() => onCambiar(1)} aria-label="Siguiente">›</button>
+      <span className="v-cuenta">{indice + 1} / {lista.length}</span>
       <img key={p.public_id} src={urlGrande(p)} alt={p.nombre} />
       <div className="v-pie">
         <span className="v-cod">{p.codigo}</span>
@@ -61,8 +62,13 @@ export function PanelPedido({ productos, ids, onQuitar, onVaciar, onCerrar }) {
 
   useEffect(() => {
     const tecla = (e) => e.key === "Escape" && onCerrar();
+    const antes = document.body.style.overflow;
     document.addEventListener("keydown", tecla);
-    return () => document.removeEventListener("keydown", tecla);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", tecla);
+      document.body.style.overflow = antes;
+    };
   }, [onCerrar]);
 
   const texto =
@@ -77,7 +83,7 @@ export function PanelPedido({ productos, ids, onQuitar, onVaciar, onCerrar }) {
       <div className="panel-fondo" onClick={onCerrar} />
       <aside className="panel-caja">
         <button className="panel-cerrar" onClick={onCerrar} aria-label="Cerrar">✕</button>
-        <h2>Mi pedido</h2>
+        <h2>Mi pedido <span>{elegidos.length}</span></h2>
         <p className="panel-nota">
           Envíanos tu lista por WhatsApp y te confirmamos stock, precio y entrega.
         </p>
@@ -89,7 +95,7 @@ export function PanelPedido({ productos, ids, onQuitar, onVaciar, onCerrar }) {
           <ul className="panel-lista">
             {elegidos.map((p) => (
               <li key={p.public_id}>
-                <img src={urlImagen(p, 120)} alt="" />
+                <img src={urlImagen(p, 120)} alt="" loading="lazy" />
                 <span>
                   <small>{p.codigo}</small>
                   {p.nombre}

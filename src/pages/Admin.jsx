@@ -40,7 +40,7 @@ function Puerta({ onEntrar }) {
   };
   return (
     <form className="puerta" onSubmit={probar}>
-      <img src="./logo.png" alt={CONFIG.marca} width="120" height="120" />
+      <img src="./logo-badge.png" alt={CONFIG.marca} width="120" height="120" />
       <h1>Panel de productos</h1>
       <label htmlFor="clave">Clave</label>
       <input id="clave" type="password" value={clave} autoFocus
@@ -88,7 +88,7 @@ function Panel() {
   return (
     <div className="admin">
       <header className="admin-cab">
-        <img src="./logo.png" alt="" width="52" height="52" />
+        <img src="./logo-badge.png" alt="" width="52" height="52" />
         <div>
           <h1>Subir productos</h1>
           <p>Las fotos se publican en tu Cloudinary y aparecen solas en el catálogo.</p>
