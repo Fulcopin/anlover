@@ -242,7 +242,7 @@ code {
 }
 .barra-in {
   max-width: 1180px; margin: 0 auto; padding: 10px 20px;
-  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
 }
 .marca-mini {
   display: flex; align-items: center; gap: 8px;
@@ -251,11 +251,11 @@ code {
 .marca-mini img { width: 36px; height: 36px; border-radius: 50%; }
 .marca-mini span { font-family: var(--serif); font-size: 1.13rem; letter-spacing: .01em; }
 
-.chips { display: flex; gap: 5px; overflow-x: auto; flex: 1 1 280px; scrollbar-width: none; }
+.chips { display: flex; gap: 4px; overflow-x: auto; flex: 1 1 280px; min-width: 0; scrollbar-width: none; }
 .chips::-webkit-scrollbar { display: none; }
 .chips button {
   border: 1px solid transparent; background: none; border-radius: 999px;
-  padding: 8px 13px; font-size: .83rem; color: var(--suave);
+  padding: 8px 11px; font-size: .81rem; color: var(--suave);
   cursor: pointer; white-space: nowrap; transition: background .2s, color .2s, border-color .2s;
 }
 .chips button:hover { color: var(--tinta); background: var(--crema-2); }
@@ -285,7 +285,7 @@ code {
 .buscar .ico { width: 15px; height: 15px; }
 .buscar input {
   border: 0; background: none; outline: none;
-  width: 148px; padding: 0; font-size: .83rem;
+  width: 130px; padding: 0; font-size: .83rem;
 }
 .buscar input::placeholder { color: #9C9186; }
 .buscar input::-webkit-search-cancel-button { display: none; }

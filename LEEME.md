@@ -65,7 +65,7 @@ Abre `config.json` con cualquier editor de texto (el Bloc de notas sirve) y camb
 | `carpeta` | carpeta de Cloudinary donde se guardan las fotos (`anlover`) |
 | `modoCarpetas` | `dinamico` o `fijo`, según diga "Folder mode" en tu Dashboard |
 
-El WhatsApp (`593962562478`), la marca y las categorías ya están puestos. Cuida las comillas y
+El WhatsApp (`593995583031`), la marca y las categorías ya están puestos. Cuida las comillas y
 las comas: si se borra una, la página no carga la configuración.
 
 ## 3. Publicar la página

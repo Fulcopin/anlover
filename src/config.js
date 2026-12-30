@@ -22,7 +22,7 @@ export const CONFIG = {
   modoCarpetas: "dinamico",
 
   // WhatsApp con código de país, solo números
-  whatsapp: "593962562478",
+  whatsapp: "593995583031",
 
   marca: "AnLover",
   lema: "Esencia y estilo para cada momento",

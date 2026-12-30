@@ -72,6 +72,8 @@ export function construirPaginas(productos) {
         items: seccion.items.slice(i * POR_PAGINA, (i + 1) * POR_PAGINA),
         totalItems: seccion.items.length,
         numero: seccion.inicio + i,
+        parte: i + 1,
+        partes: seccion.paginas,
         continuacion: i > 0,
         edicion,
       });

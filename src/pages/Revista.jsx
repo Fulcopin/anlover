@@ -199,7 +199,7 @@ const etiquetaPagina = (p) => {
   if (p.tipo === "portada") return "Portada";
   if (p.tipo === "indice") return "Índice";
   if (p.tipo === "contra") return "Contraportada";
-  return p.cat.nombre;
+  return p.continuacion ? `${p.cat.nombre} ${p.parte}` : p.cat.nombre;
 };
 
 export default function Revista() {
